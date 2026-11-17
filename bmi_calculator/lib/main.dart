@@ -1,12 +1,11 @@
-import 'package:bmi_calculator/features/home/cubit/cubit/home_screen_cubit.dart';
+import 'package:bmi_calculator/features/home/cubit/home_screen_cubit.dart';
 import 'package:bmi_calculator/features/home/view/home_screen.dart';
-import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
-  runApp(DevicePreview(builder: (c) => BMI_Calc()));
+  runApp(const BMI_Calc());
 }
 
 // driver class, the 1st point in the app.

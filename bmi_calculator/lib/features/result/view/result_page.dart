@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 
 class ResultScreen extends StatelessWidget {
   UserBmiModel userModel;
-
   ResultScreen({super.key, required this.userModel});
 
   @override
@@ -54,7 +53,7 @@ class ResultScreen extends StatelessWidget {
                             fontSize: 30,
                             fontWeight: .bold,
                             color: userModel.bmiColor,
-                          ), // Obesity.
+                          ),
                         ),
 
                         // The user BMI rounded into nearest tens.
@@ -86,8 +85,9 @@ class ResultScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: InkWell(
-        child: makeBottomNavBar("Re - Calculate", screenHeight * 0.1),
+      bottomNavigationBar: makeBottomNavBar(
+        label: "Re - Calculate",
+        barHeight: screenHeight * 0.1,
         onTap: () => Navigator.pop(context),
       ),
     );

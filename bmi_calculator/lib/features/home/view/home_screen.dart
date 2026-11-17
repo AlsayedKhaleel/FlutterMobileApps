@@ -2,7 +2,7 @@ import 'package:bmi_calculator/core/helpers/app_colors.dart';
 import 'package:bmi_calculator/core/helpers/responsive.dart';
 import 'package:bmi_calculator/core/widgets/app_bar.dart';
 import 'package:bmi_calculator/core/widgets/bottom_navigation_bar.dart';
-import 'package:bmi_calculator/features/home/cubit/cubit/home_screen_cubit.dart';
+import 'package:bmi_calculator/features/home/cubit/home_screen_cubit.dart';
 import 'package:bmi_calculator/features/result/model/user_bmi_model.dart';
 import 'package:bmi_calculator/features/result/view/result_page.dart';
 import 'package:flutter/material.dart';
@@ -10,13 +10,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 // Those 2 top-level variables are here
-//  because i can't access the cubit under 'Scaffold's body'
+//  because i can't access the cubit outer of 'Scaffold's body'
 //  to pass the height & weight to the 'ResultScreen' in the bottomNavigationBar.
 double? resultUserHeight;
 double? resultUserWeight;
 
 class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +117,7 @@ class HomeScreen extends StatelessWidget {
                           label: cubit.userHeight.toInt().toString(),
                           onChanged: (value) {
                             cubit.changeHeight(value);
-                            resultUserHeight = cubit.userHeight;
+                            resultUserHeight = value;
                           },
                         ),
                       ],
@@ -159,7 +159,9 @@ class HomeScreen extends StatelessWidget {
         },
       ),
 
-      bottomNavigationBar: GestureDetector(
+      bottomNavigationBar: makeBottomNavBar(
+        label: "Calculate",
+        barHeight: screenHeight * 0.1,
         onTap: () {
           Navigator.push(
             context,
@@ -173,7 +175,6 @@ class HomeScreen extends StatelessWidget {
             ),
           );
         },
-        child: makeBottomNavBar("Calculate", screenHeight * 0.1),
       ),
     );
   }
@@ -190,7 +191,7 @@ class HomeScreen extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 12.0),
         child: Column(
           children: [
-            SvgPicture.asset("assets/images/material-symbols_$gender.svg"),
+            SvgPicture.asset("assets/$gender.svg"),
 
             Text(
               // The gender Label with uppercase initials.
@@ -243,12 +244,12 @@ class HomeScreen extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: minusOnTap,
-                  child: SvgPicture.asset("assets/images/minus.svg"),
+                  child: SvgPicture.asset("assets/minus.svg"),
                 ),
 
                 GestureDetector(
                   onTap: plusOnTap,
-                  child: SvgPicture.asset("assets/images/plus.svg"),
+                  child: SvgPicture.asset("assets/plus.svg"),
                 ),
               ],
             ),

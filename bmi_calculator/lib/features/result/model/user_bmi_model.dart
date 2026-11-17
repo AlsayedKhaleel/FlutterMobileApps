@@ -13,12 +13,18 @@ class UserBmiModel {
   int? _stateIndex;
 
   UserBmiModel({required this.userHeight, required this.userWeight}) {
-    userBMI = userWeight * 10000 / (userHeight * userHeight);
-    _stateIndex = UserBmiModel._getStateIndex(userBMI!);
+    if (userHeight > 0) {
+      userBMI = userWeight * 10000 / (userHeight * userHeight);
+      _stateIndex = UserBmiModel._getStateIndex(userBMI!);
 
-    bmiState = UserBmiModel._possibleBmiStates[_stateIndex!];
-    stateAdvice = UserBmiModel._statesAdvices[_stateIndex!];
-    bmiColor = UserBmiModel._statesColors[_stateIndex!];
+      bmiState = UserBmiModel._possibleBmiStates[_stateIndex!];
+      stateAdvice = UserBmiModel._statesAdvices[_stateIndex!];
+      bmiColor = UserBmiModel._statesColors[_stateIndex!];
+    } else {
+      print("================================");
+      print("Invalid Height $userHeight");
+      print("================================");
+    }
   }
 
   // we have 4 possible states in the BMI system.
@@ -46,7 +52,7 @@ class UserBmiModel {
   ];
 
   // controls which message, color, and advice will be
-  //  printed for the user using the corresponding index.
+  //  printed to the user using the corresponding index.
   static int _getStateIndex(double BMI) {
     if (BMI < 18.5) {
       return 0;
