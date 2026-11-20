@@ -1,12 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_game/core/helpers/app_colors.dart';
 import 'package:quiz_game/core/helpers/responsive.dart';
 import 'package:quiz_game/core/helpers/text_style_helper.dart';
 import 'package:quiz_game/core/widgets/app_bar.dart';
-import 'package:quiz_game/features/question/cubit/cubit/question_cubit.dart';
+import 'package:quiz_game/features/question/cubit/question_cubit.dart';
 import 'package:quiz_game/features/question/view/questions_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -66,6 +64,7 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: 5),
                     Text(
                       "Drop in for a quick round of global trivia!!\nReady to test your world smarts?",
+                      textAlign: .center,
                       style: makeTextStyle(
                         textColor: AppColors.primaryColor,
                         textSize: 14,

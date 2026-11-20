@@ -6,13 +6,16 @@ import 'package:quiz_game/core/helpers/responsive.dart';
 import 'package:quiz_game/core/helpers/text_style_helper.dart';
 import 'package:quiz_game/core/widgets/app_bar.dart';
 import 'package:quiz_game/core/widgets/custom_button.dart';
-import 'package:quiz_game/features/home/view/home_screen.dart';
-import 'package:quiz_game/features/question/cubit/cubit/question_cubit.dart';
+import 'package:quiz_game/features/home/home_screen.dart';
+import 'package:quiz_game/features/question/cubit/question_cubit.dart';
 import 'package:quiz_game/features/question/view/questions_screen.dart';
 
 class ResultScreen extends StatelessWidget {
   int userScore;
   int maximumScore;
+  double? midLevel;
+  int? accuracyPerc;
+  String? rankLevel;
 
   ResultScreen({
     super.key,
@@ -20,21 +23,24 @@ class ResultScreen extends StatelessWidget {
     required this.maximumScore,
   }) {
     QuizHive.storeScore(userScore); // store user's current score.
+    midLevel = (maximumScore * 7 / 10);
+    accuracyPerc = ((userScore / maximumScore) * 100).toInt();
+    rankLevel = "${QuizHive.getGameRank(userScore)}/${QuizHive.getGamesCount()}";
   }
 
   @override
   Widget build(BuildContext context) {
-    
-    final COMPONENT_PERC = 1 / 6 * ResponsiveClass.getScreenHeight(context);
+    final COMPONENT_HEIGHT_PERC =
+        1 / 6 * ResponsiveClass.getScreenHeight(context);
 
     return Scaffold(
-      backgroundColor: Color(0xFFF0F4F8),
+      backgroundColor: AppColors.blueWhite,
       appBar: makeAppBar(
-        barBackgroundColor: Color(0xFFF0F4F8),
+        barBackgroundColor: AppColors.blueWhite,
         barTitle: Text(
           "Quiz Results",
           style: makeTextStyle(
-            textColor: Colors.black,
+            textColor: AppColors.textPrimary,
             textSize: 20,
             textWeight: .bold,
           ),
@@ -44,7 +50,6 @@ class ResultScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: ResponsiveClass.getScreenWidth(context) * 0.02,
-          
         ),
         child: Column(
           mainAxisAlignment: .spaceEvenly,
@@ -62,21 +67,19 @@ class ResultScreen extends StatelessWidget {
             Column(
               children: [
                 Text(
-                  userScore >= (maximumScore * 7 / 10)
-                      ? "Congratulations!"
-                      : "GAME OVER",
+                  userScore >= midLevel! ? "Congratulations!" : "GAME OVER",
                   style: makeTextStyle(
-                    textColor: Colors.black,
+                    textColor: AppColors.textPrimary,
                     textSize: 25,
                     textWeight: .w600,
                   ),
                 ),
                 Text(
-                  userScore >= (maximumScore * 7 / 10)
+                  userScore >= midLevel!
                       ? "You've mastered this quiz!"
                       : "Let's Do it again, to master!",
                   style: makeTextStyle(
-                    textColor: Colors.black,
+                    textColor: AppColors.textPrimary,
                     textSize: 16,
                     textWeight: .w400,
                   ),
@@ -88,7 +91,7 @@ class ResultScreen extends StatelessWidget {
               children: [
                 Container(
                   width: double.infinity,
-                  height: COMPONENT_PERC,
+                  height: COMPONENT_HEIGHT_PERC,
                   decoration: BoxDecoration(
                     color: AppColors.primaryColor,
                     borderRadius: BorderRadius.circular(10),
@@ -105,7 +108,7 @@ class ResultScreen extends StatelessWidget {
                             Text(
                               "  Your Score",
                               style: makeTextStyle(
-                                textColor: Colors.black,
+                                textColor: AppColors.textPrimary,
                                 textSize: 18,
                                 textWeight: .w400,
                               ),
@@ -118,7 +121,7 @@ class ResultScreen extends StatelessWidget {
                             Text(
                               "$userScore",
                               style: makeTextStyle(
-                                textColor: Colors.black,
+                                textColor: AppColors.textPrimary,
                                 textSize: 40,
                                 textWeight: .bold,
                               ),
@@ -126,7 +129,7 @@ class ResultScreen extends StatelessWidget {
                             Text(
                               " /$maximumScore",
                               style: makeTextStyle(
-                                textColor: Colors.black,
+                                textColor: AppColors.textPrimary,
                                 textSize: 20,
                                 textWeight: .w400,
                               ),
@@ -140,7 +143,7 @@ class ResultScreen extends StatelessWidget {
                 SizedBox(height: 10),
                 Container(
                   width: double.infinity,
-                  height: COMPONENT_PERC,
+                  height: COMPONENT_HEIGHT_PERC,
                   decoration: BoxDecoration(
                     color: AppColors.primaryColor,
                     borderRadius: BorderRadius.circular(10),
@@ -160,16 +163,16 @@ class ResultScreen extends StatelessWidget {
                             Text(
                               "  Accuracy",
                               style: makeTextStyle(
-                                textColor: Colors.black,
+                                textColor: AppColors.textPrimary,
                                 textSize: 18,
                                 textWeight: .w400,
                               ),
                             ),
                             Spacer(),
                             Text(
-                              "${((userScore / maximumScore) * 100).toInt()}%",
+                              "$accuracyPerc%",
                               style: makeTextStyle(
-                                textColor: Colors.lightBlue,
+                                textColor: AppColors.lightBlue,
                                 textSize: 20,
                                 textWeight: .bold,
                               ),
@@ -185,23 +188,26 @@ class ResultScreen extends StatelessWidget {
                             valueColor: AlwaysStoppedAnimation<Color>(
                               AppColors.secondaryColor,
                             ),
-                            backgroundColor: Color(0xFFF0F4F8),
+                            backgroundColor: AppColors.blueWhite,
                             minHeight: 15,
                           ),
                         ),
 
                         Row(
                           children: [
-                            userScore >= (maximumScore * 7 / 10)
-                                ? Icon(Icons.check_circle, color: Colors.green)
-                                : Icon(Icons.cancel, color: Colors.red),
+                            userScore >= midLevel!
+                                ? Icon(
+                                    Icons.check_circle,
+                                    color: AppColors.iconGood,
+                                  )
+                                : Icon(Icons.cancel, color: AppColors.iconBad),
 
                             Text(
-                              userScore >= (maximumScore * 7 / 10)
+                              userScore >= midLevel!
                                   ? "  Great Job you're almost perfect!"
                                   : "  You're far away, try again.",
                               style: makeTextStyle(
-                                textColor: Colors.black,
+                                textColor: AppColors.textPrimary,
                                 textSize: 16,
                                 textWeight: .w400,
                               ),
@@ -219,7 +225,7 @@ class ResultScreen extends StatelessWidget {
                       child: _makeTimeRankBox(
                         label: "TIME SPENT",
                         value: "4m55s",
-                        boxHeight: COMPONENT_PERC * 0.8,
+                        boxHeight: COMPONENT_HEIGHT_PERC * 0.8,
                       ),
                     ),
                     SizedBox(width: 10),
@@ -227,8 +233,8 @@ class ResultScreen extends StatelessWidget {
                       child: _makeTimeRankBox(
                         label: "RANK",
                         value:
-                            "#${QuizHive.getGameRank(userScore)}/${QuizHive.getGamesCount()}",
-                        boxHeight: COMPONENT_PERC * 0.8,
+                            "#$rankLevel",
+                        boxHeight: COMPONENT_HEIGHT_PERC * 0.8,
                       ),
                     ),
                   ],
@@ -277,9 +283,9 @@ class ResultScreen extends StatelessWidget {
                   },
                   child: makeCustomButton(
                     buttonText: "Back To Home",
-                    textColor: Colors.black,
+                    textColor: AppColors.textPrimary,
                     buttonColor: AppColors.primaryColor,
-                    buttonIcon: Icon(Icons.home, color: Colors.black),
+                    buttonIcon: Icon(Icons.home, color: AppColors.textPrimary),
                     isPrefixIcon: true,
                   ),
                 ),
@@ -312,7 +318,7 @@ class ResultScreen extends StatelessWidget {
             Text(
               label,
               style: makeTextStyle(
-                textColor: Colors.blueGrey,
+                textColor: AppColors.textSecondary,
                 textSize: 20,
                 textWeight: .w600,
               ),
@@ -321,7 +327,7 @@ class ResultScreen extends StatelessWidget {
               value,
               style: makeTextStyle(
                 textSize: 25,
-                textColor: Colors.black,
+                textColor: AppColors.textPrimary,
                 textWeight: .bold,
               ),
             ),

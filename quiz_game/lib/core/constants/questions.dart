@@ -6,6 +6,162 @@ final List<Map<String, dynamic>> quizQuestions = [
     'answer': 'Mars',
   },
   {
+    'question': 'What is 15 × 8?',
+    'options': ['100', '120', '130', '140'],
+    'answer': '120',
+  },
+  {
+    'question': 'What is the capital of Egypt?',
+    'options': ['Alexandria', 'Cairo', 'Giza', 'Luxor'],
+    'answer': 'Cairo',
+  },
+  {
+    'question': 'What is the unit of measurement for electric current?',
+    'options': ['Volt', 'Watt', 'Ampere', 'Ohm'],
+    'answer': 'Ampere',
+  },
+  {
+    'question': 'How many sides does a hexagon have?',
+    'options': ['5', '6', '7', '8'],
+    'answer': '6',
+  },
+  {
+    'question': 'What is 144 ÷ 12?',
+    'options': ['10', '11', '12', '14'],
+    'answer': '12',
+  },
+  {
+    'question': 'Which river is the longest in Egypt?',
+    'options': ['Amazon', 'Nile', 'Congo', 'Tigris'],
+    'answer': 'Nile',
+  },
+  {
+    'question': 'What is the symbol of electrical resistance?',
+    'options': ['V', 'A', 'R', 'P'],
+    'answer': 'R',
+  },
+  {
+    'question': 'How many days are there in a leap year?',
+    'options': ['364', '365', '366', '367'],
+    'answer': '366',
+  },
+  {
+    'question': 'What is 250 + 375?',
+    'options': ['575', '600', '625', '650'],
+    'answer': '625',
+  },
+  {
+    'question': 'In which year did Egypt gain independence from Britain?',
+    'options': ['1914', '1922', '1936', '1952'],
+    'answer': '1922',
+  },
+  {
+    'question': 'What device is used to measure electric current?',
+    'options': ['Voltmeter', 'Ammeter', 'Thermometer', 'Barometer'],
+    'answer': 'Ammeter',
+  },
+  {
+    'question': 'What is the largest planet in our solar system?',
+    'options': ['Earth', 'Saturn', 'Jupiter', 'Neptune'],
+    'answer': 'Jupiter',
+  },
+  {
+    'question': 'What is 1000 − 468?',
+    'options': ['522', '532', '542', '552'],
+    'answer': '532',
+  },
+  {
+    'question': 'Which Egyptian city is famous for the Abu Simbel temples?',
+    'options': ['Cairo', 'Aswan', 'Alexandria', 'Tanta'],
+    'answer': 'Aswan',
+  },
+  {
+    'question': 'What is the unit of electrical power?',
+    'options': ['Volt', 'Ampere', 'Ohm', 'Watt'],
+    'answer': 'Watt',
+  },
+  {
+    'question': 'How many minutes are there in 3 hours?',
+    'options': ['120', '150', '180', '200'],
+    'answer': '180',
+  },
+  {
+    'question': 'What is the chemical formula for water?',
+    'options': ['CO2', 'O2', 'H2O', 'NaCl'],
+    'answer': 'H2O',
+  },
+  {
+    'question': 'Which sea lies north of Egypt?',
+    'options': ['Red Sea', 'Arabian Sea', 'Mediterranean Sea', 'Black Sea'],
+    'answer': 'Mediterranean Sea',
+  },
+  {
+    'question': 'What happens when an electrical circuit is broken?',
+    'options': [
+      'The bulb gets brighter',
+      'The bulb turns off',
+      'The bulb changes color',
+      'Nothing happens',
+    ],
+    'answer': 'The bulb turns off',
+  },
+  {
+    'question': 'What is 25% of 200?',
+    'options': ['25', '40', '50', '75'],
+    'answer': '50',
+  },
+  {
+    'question': 'What is the smallest prime number?',
+    'options': ['0', '1', '2', '3'],
+    'answer': '2',
+  },
+  {
+    'question': 'Who built the Great Pyramid of Giza?',
+    'options': ['Tutankhamun', 'Ramses II', 'Khufu', 'Akhenaten'],
+    'answer': 'Khufu',
+  },
+  {
+    'question': 'What is the main source of energy for Earth?',
+    'options': ['The Moon', 'The Sun', 'The Wind', 'The Ocean'],
+    'answer': 'The Sun',
+  },
+  {
+    'question': 'How many continents are there in the world?',
+    'options': ['5', '6', '7', '8'],
+    'answer': '7',
+  },
+  {
+    'question': 'What is 18 × 7?',
+    'options': ['116', '126', '136', '146'],
+    'answer': '126',
+  },
+  {
+    'question': 'What was the writing system used in ancient Egypt called?',
+    'options': ['Cuneiform', 'Hieroglyphics', 'Latin', 'Sanskrit'],
+    'answer': 'Hieroglyphics',
+  },
+  {
+    'question':
+        'Which material is commonly used in electrical wires because it conducts electricity well?',
+    'options': ['Plastic', 'Rubber', 'Copper', 'Wood'],
+    'answer': 'Copper',
+  },
+  {
+    'question': 'How many seconds are there in 5 minutes?',
+    'options': ['200', '250', '300', '350'],
+    'answer': '300',
+  },
+  {
+    'question': 'What is the freezing point of water in Celsius?',
+    'options': ['0°C', '10°C', '32°C', '100°C'],
+    'answer': '0°C',
+  },
+  {
+    'question': 'What force pulls objects toward Earth?',
+    'options': ['Friction', 'Magnetism', 'Gravity', 'Electricity'],
+    'answer': 'Gravity',
+  },
+  {
     'question': 'What is the largest ocean on Earth?',
     'options': [
       'Atlantic Ocean',

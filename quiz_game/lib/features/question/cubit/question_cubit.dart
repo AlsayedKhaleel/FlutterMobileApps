@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:quiz_game/core/constants/questions.dart';
+import 'package:quiz_game/core/helpers/app_colors.dart';
 import 'package:quiz_game/features/question/model/qeustion_model.dart';
 
 part 'question_state.dart';
@@ -11,15 +12,14 @@ part 'question_state.dart';
 class QuestionCubit extends Cubit<QuestionState> {
   QuestionCubit() : super(QuestionInitial());
 
-  // game length, 75% of the given questions.
-  int gameLength = (3 / 4 * quizQuestions.length.toDouble()).toInt();
+  // game length.
+  int gameLength = 20;
   int selectedAnswerIndx = -1;
-  int currentQuestionNo = 1; // the number of the question being answered.
+  int currentQuestionNo = 0; // the number of the question being answered.
   int userGrade = 0; // the grade achived by the user.
   int currentQuestionIndx = Random().nextInt(
     quizQuestions.length,
   ); // generate a question's random index.
-
   // load the question (in text form) into a list models for each handling.
   List<QeustionModel> questions =
       quizQuestions.map((e) => QeustionModel.fromJson(e)).toList()..shuffle();
@@ -33,12 +33,14 @@ class QuestionCubit extends Cubit<QuestionState> {
       Get.snackbar(
         "Oops!",
         "Please select an answer or skip this question.",
-        backgroundColor: Colors.red,
+        backgroundColor: AppColors.secondaryColor,
+        colorText: AppColors.primaryColor,
       );
       emit(QuestionNotAnsweredState());
 
       // he did select one.
     } else if (selectedAnswerIndx != -1) {
+
       // if the user selected the right answer, increase his score.
       if (questions[currentQuestionIndx].options[selectedAnswerIndx] ==
           questions[currentQuestionIndx].answer) {
@@ -51,11 +53,12 @@ class QuestionCubit extends Cubit<QuestionState> {
       selectedAnswerIndx = -1;
 
       // if the user reached the end of the game.
-      if ((currentQuestionNo - 1) >= gameLength) {
+      if ((currentQuestionNo) >= gameLength) {
         emit(FinishedQuizState());
       } else {
         emit(ChoosedAnswerState());
       }
+      
     }
   }
 
@@ -75,7 +78,7 @@ class QuestionCubit extends Cubit<QuestionState> {
     selectedAnswerIndx = -1;
 
     // if the user reached the end of the questions.
-    if ((currentQuestionNo - 1) >= gameLength) {
+    if ((currentQuestionNo) >= gameLength) {
       emit(FinishedQuizState());
     }
   }

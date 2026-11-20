@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_game/core/helpers/app_colors.dart';
+import 'package:quiz_game/core/helpers/hive_helper.dart';
 import 'package:quiz_game/core/helpers/responsive.dart';
 import 'package:quiz_game/core/helpers/text_style_helper.dart';
 import 'package:quiz_game/core/widgets/app_bar.dart';
 import 'package:quiz_game/core/widgets/custom_button.dart';
-import 'package:quiz_game/features/home/view/home_screen.dart';
-import 'package:quiz_game/features/question/cubit/cubit/question_cubit.dart';
+import 'package:quiz_game/features/question/cubit/question_cubit.dart';
 import 'package:quiz_game/features/result/result_page.dart';
 
 class QuestionsScreen extends StatelessWidget {
@@ -24,13 +24,7 @@ class QuestionsScreen extends StatelessWidget {
           backgroundColor: AppColors.primaryColor,
           appBar: makeAppBar(
             barLeading: InkWell(
-              onTap: () {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomeScreen()),
-                  (route) => false,
-                );
-              },
+              onTap: () => Navigator.pop(context),
               child: Icon(Icons.arrow_back, color: Colors.black),
             ),
             barTitle: Text(
@@ -53,7 +47,7 @@ class QuestionsScreen extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      "Question ${cubit.currentQuestionNo} of ${cubit.gameLength}",
+                      "Question ${cubit.currentQuestionNo+1} of ${cubit.gameLength}",
                       style: makeTextStyle(
                         textColor: Colors.black,
                         textSize: 18,
@@ -62,7 +56,7 @@ class QuestionsScreen extends StatelessWidget {
                     ),
                     Spacer(),
                     Text(
-                      "${(((cubit.currentQuestionNo - 1) / cubit.gameLength) * 100).toInt()}% Completed",
+                      "${(((cubit.currentQuestionNo) / cubit.gameLength) * 100).toInt()}% Completed",
                       style: makeTextStyle(
                         textColor: Colors.black,
                         textSize: 18,
@@ -76,7 +70,7 @@ class QuestionsScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: LinearProgressIndicator(
                     borderRadius: .circular(20),
-                    value: (cubit.currentQuestionNo - 1) / cubit.gameLength,
+                    value: (cubit.currentQuestionNo) / cubit.gameLength,
                     valueColor: AlwaysStoppedAnimation<Color>(
                       AppColors.secondaryColor,
                     ),
@@ -178,6 +172,8 @@ class QuestionsScreen extends StatelessWidget {
 
                     if (cubit.state is FinishedQuizState) {
                       // pop the question's screen and replace it with result one.
+                      QuizHive.loadRanks(); // load ranks from hive to the list.
+
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
                           builder: (context) => ResultScreen(
