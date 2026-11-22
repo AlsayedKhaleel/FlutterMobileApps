@@ -11,6 +11,7 @@ class CustomTextfield extends StatefulWidget {
   bool _isObsecuredField = false;
   TextEditingController fieldController;
   Color? fieldColor;
+  bool? autoFocus;
   // TextInputType? fieldKeyboard;
 
   CustomTextfield({
@@ -19,6 +20,7 @@ class CustomTextfield extends StatefulWidget {
     required this.isPasswordField,
     required this.fieldController,
     required this.fieldValidator,
+    this.autoFocus,
     this.fieldColor,
     this.fieldPreIcon,
 
@@ -38,6 +40,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
       validator: widget.fieldValidator,
       controller: widget.fieldController,
       obscureText: widget._isObsecuredField,
+      autofocus: widget.autoFocus ?? false,
       keyboardType: .emailAddress,
       decoration: InputDecoration(
         // border: InputBorder.none,
@@ -47,26 +50,13 @@ class _CustomTextfieldState extends State<CustomTextfield> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(
-            color: AppColors.greyExtra,
-          ),
+          borderSide: BorderSide(color: AppColors.greyExtra),
         ),
         // borderSide:
         filled: true,
-        fillColor:AppColors.white,
+        fillColor: AppColors.primaryColor,
         hintText: widget.fieldHintText,
         contentPadding: EdgeInsets.only(left: 10),
-        // hint: Padding(
-        //   padding: const EdgeInsets.symmetric(vertical: 8.0),
-        //   child: Text(
-        //     widget.fieldHintText,
-        //     style: TextStyle(
-        //       color: AppColors.blackNormal,
-        //       fontWeight: .w400,
-        //       fontSize: 20,
-        //     ),
-        //   ),
-        // ),
         prefixIcon: widget.fieldPreIcon,
         suffixIcon: widget.isPasswordField
             ? InkWell(

@@ -1,6 +1,7 @@
 import 'package:egrocery_plus/core/extensions/name_validation.dart';
 import 'package:egrocery_plus/core/helpers/app_colors.dart';
 import 'package:egrocery_plus/core/helpers/constants.dart';
+import 'package:egrocery_plus/core/helpers/hive_helper.dart';
 import 'package:egrocery_plus/core/widgets/app_bar.dart';
 import 'package:egrocery_plus/core/widgets/blural_background.dart';
 import 'package:egrocery_plus/core/widgets/custom_button.dart';
@@ -39,46 +40,53 @@ class NewRegistrationScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Form(
             key: _formKey,
-            child: Column(
+            child: Stack(
+              alignment: .bottomCenter,
               children: [
-                Text(
-                  "It looks like you don't have account in this number. "
-                  "Please let us know some information for a secure service",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: .w300,
-                    color: AppColors.blackNormal,
-                  ),
-                ),
+                Column(
+                  spacing: 18,
+                  children: [
+                    Text(
+                      "It looks like you don't have account in this number. "
+                      "Please let us know some information for a secure service",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: .w300,
+                        color: AppColors.blackNormal,
+                      ),
+                    ),
 
-                CircleAvatar(
-                  backgroundColor: AppColors.greyMedium,
-                  radius: 70,
-                  child: SvgPicture.asset("$ASSET_REPO/add_profile_image.svg"),
-                ),
-                SizedBox(height: 30),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 15, bottom: 45.0),
+                      child: CircleAvatar(
+                        backgroundColor: AppColors.greyMedium,
+                        radius: 70,
+                        child: SvgPicture.asset(
+                          "$ASSET_REPO/add_profile_image.svg",
+                        ),
+                      ),
+                    ),
 
-                makeCustomButton(
-                  btnLabel: "Sync From Facebook",
-                  btnColor: AppColors.marinerNormal,
-                  labelColor: AppColors.white,
-                  btnIcon: Image.asset(
-                    "$ASSET_REPO/facebook_icon.png",
-                    color: AppColors.white,
-                  ),
-                  btnOnTap: () => print("Facebook..Facebook....."),
+                    makeCustomButton(
+                      btnLabel: "Sync From Facebook",
+                      btnColor: AppColors.marinerNormal,
+                      labelColor: AppColors.white,
+                      btnIcon: Image.asset(
+                        "$ASSET_REPO/facebook_icon.png",
+                        color: AppColors.white,
+                      ),
+                      btnOnTap: () => print("Facebook..Facebook....."),
+                    ),
+                    CustomTextfield(
+                      fieldHintText: "Full Name",
+                      isPasswordField: false,
+                      fieldValidator: (value) => value?.isValidName(),
+                      fieldColor: AppColors.greyExtra,
+                      fieldController: nameController,
+                      fieldPreIcon: Icon(CupertinoIcons.profile_circled),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 30),
-                CustomTextfield(
-                  fieldHintText: "Full Name",
-                  isPasswordField: false,
-                  fieldValidator: (value) => value?.isValidName(),
-                  fieldColor: AppColors.greyMedium,
-                  fieldController: nameController,
-                  fieldPreIcon: Icon(CupertinoIcons.profile_circled),
-                ),
-                SizedBox(height: 30),
-
                 makeCustomButton(
                   btnIcon: Icon(Icons.arrow_forward, color: AppColors.white),
                   btnColor: AppColors.dailyplusGreen,
@@ -86,6 +94,7 @@ class NewRegistrationScreen extends StatelessWidget {
                   labelColor: AppColors.white,
                   btnOnTap: () {
                     if (_formKey.currentState!.validate()) {
+                      HiveHelper.storeFullname(nameController.text.trim());
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (BuildContext context) =>

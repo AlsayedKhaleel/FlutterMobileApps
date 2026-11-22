@@ -1,19 +1,22 @@
 import 'package:dio/dio.dart';
+import 'package:egrocery_plus/core/helpers/hive_helper.dart';
 
 ///This class is the app interface with the server.
 ///Will help me in APIs interactions.
 class ApiHelper {
+  // APIs base url to reach the server.
+  static final String baseURL =
+      "https://ecommerce-5rfssu72u-ahmed-allams-projects-14fb3aa3.vercel.app/";
+
   // This is our API working opbject, initialized with the base URL.
-  static final Dio _API_REF = Dio()
-    ..options.baseUrl =
-        "https://ecommerce-5rfssu72u-ahmed-allams-projects-14fb3aa3.vercel.app/";
+  static final Dio _API_REF = Dio()..options.baseUrl = baseURL;
 
   static final String _login = "login"; // user login target path.
   static final String _register = "register"; // user registration target path.
   static final String _categories =
       "categories"; // products categories target path.
   static final String _products = "products"; // products  target path.
-  static final String _orders = "orders/user/";
+  static final String _orders = "orders/user";
 
   ///This method performs user authentication by passing to it the
   ///user'e email and their password.
@@ -57,18 +60,34 @@ class ApiHelper {
   static Future<Response> getProducts() async {
     return await _API_REF.get(_products);
   }
+  // print("=======================================");
+  // print(HiveHelper.uid);
+  // print(HiveHelper.userToken);
+  // print(await HiveHelper.getToken());
+  // print("=======================================");
 
-//   static Future<Response> getOrders() async {
-//     /*
-//     final dio = Dio(
-//   BaseOptions(
-//     baseUrl: 'https://api.example.com',
-//     headers: {
-//       'Authorization': 'Bearer YOUR_TOKEN_HERE',
-//     },
-//   ),
-// );
-// */
-//     // return await _API_REF.options.headers.get("${_orders}+${2}", headers
-//   }
+  ///Get the orders of each user.
+  // static Future<Response> getUserOrders() async {
+  //   return _API_REF.get(
+  //     // "$_orders/${HiveHelper.getUID()}",
+  //     "orders/user/1",
+  //     queryParameters: {
+  //       'Authorization': 'Bearer ${HiveHelper.userToken}',
+  //       'Accept-Language': 'en',
+  //     },
+  //   );
+  // }
+
+  ///Fetch orders of the current logged in user.
+  static Future<Response> fetchOrdersByUser() async {
+    return await _API_REF.get(
+      "$_orders/${HiveHelper.uid}",
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer ${HiveHelper.userToken}',
+          'Accept-Language': 'en',
+        },
+      ),
+    );
+  }
 }

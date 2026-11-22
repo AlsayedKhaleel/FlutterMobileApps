@@ -5,6 +5,7 @@ class UserModel {
   String? email;
   String? phone;
   String? image;
+  String? password;
 
   UserModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

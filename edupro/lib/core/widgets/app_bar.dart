@@ -1,7 +1,7 @@
 import 'package:edupro/core/helpers/app_colors.dart';
-import 'package:edupro/core/helpers/constants.dart';
 import 'package:flutter/material.dart';
 
+///Build the upper bar of the whole app's screens.
 AppBar makeAppBar({
   required String label,
   void Function()? leadingOnTap,
@@ -10,6 +10,7 @@ AppBar makeAppBar({
   Widget? barLeading,
 }) {
   return AppBar(
+    backgroundColor: AppColors.primaryColor,
     centerTitle: true,
     automaticallyImplyActions: false,
     automaticallyImplyLeading: false,

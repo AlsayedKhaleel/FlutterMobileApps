@@ -35,7 +35,7 @@ Widget makeCustomButton({
               btnLabel,
               style: TextStyle(
                 color: labelColor,
-                fontSize: btnFontSize ?? 25,
+                fontSize: btnFontSize ?? 20,
                 fontWeight: .w400,
               ),
             ),

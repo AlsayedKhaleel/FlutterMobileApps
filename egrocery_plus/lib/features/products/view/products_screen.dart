@@ -17,6 +17,7 @@ class ProductsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: makeAppBar(
         label: categoryName,
         barLeading: Icon(Icons.arrow_back),
@@ -48,28 +49,32 @@ class ProductsScreen extends StatelessWidget {
                     color: AppColors.white,
                     child: Column(
                       crossAxisAlignment: .start,
-                      mainAxisAlignment: .spaceBetween,
+                      // mainAxisAlignment: .spaceBetween,
                       children: [
                         Stack(
                           children: [
                             Container(
                               width: double.infinity,
-                              height: 100,
+                              height: 120,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(9),
                                 color: AppColors.greyNormal,
                               ),
                             ),
 
-                            Center(
-                              child: Image.network(
-                                model?[index].image ?? "",
-                                height: 100,
-                                width: 100,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 10),
+                              child: Center(
+                                child: Image.network(
+                                  model?[index].image ?? "",
+                                  height: 100,
+                                  width: 100,
+                                ),
                               ),
                             ),
                           ],
                         ),
+                        SizedBox(height: 20,),
                         Text(
                           model?[index].name ?? "",
                           style: TextStyle(
@@ -77,7 +82,8 @@ class ProductsScreen extends StatelessWidget {
                             fontWeight: .bold,
                             color: AppColors.blackNormal,
                           ),
-                        ), // price.
+                        ),
+                        SizedBox(height: 33,),
                         Column(
                           crossAxisAlignment: .start,
                           children: [
@@ -89,7 +95,7 @@ class ProductsScreen extends StatelessWidget {
                                 fontWeight: .w500,
                               ),
                             ),
-                            SizedBox(height: 10),
+                            SizedBox(height: 12),
                             makeCustomButton(
                               btnLabel: "Add To Bag",
                               isPreIcon: true,
@@ -102,7 +108,7 @@ class ProductsScreen extends StatelessWidget {
                                 ),
                               ),
                               btnColor: AppColors.dailyplusGreen,
-                              labelColor: AppColors.greyNormal,
+                              labelColor: AppColors.white,
                               btnOnTap: () {},
                             ),
                           ],

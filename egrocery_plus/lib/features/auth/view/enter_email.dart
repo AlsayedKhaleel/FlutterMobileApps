@@ -23,88 +23,107 @@ class MailSignInScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: makeBluralBackground(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: .center,
-            crossAxisAlignment: .center,
-            children: [
-              SvgPicture.asset(
-                "$ASSET_REPO/splash_en_mail.svg",
-                fit: .fitWidth,
-                width: double.infinity,
+        child: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Form(
+            key: _formKey,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 34,
               ),
-
-              Column(
-                crossAxisAlignment: .start,
-                spacing: 20,
+              child: Stack(
+                alignment: .bottomCenter,
                 children: [
-                  Text(
-                    "Enter Your Email address",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: .w600,
-                      color: AppColors.blackNormal,
-                    ),
+                  Column(
+                    mainAxisAlignment: .center,
+                    crossAxisAlignment: .center,
+                    children: [
+                      SvgPicture.asset(
+                        "$ASSET_REPO/splash_en_mail.svg",
+                        fit: .fitWidth,
+                      ),
+
+                      Column(
+                        crossAxisAlignment: .start,
+                        spacing: 20,
+                        children: [
+                          Text(
+                            "Enter Your Email address",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: .w600,
+                              color: AppColors.blackNormal,
+                            ),
+                          ),
+                          Text(
+                            "We need to verify you. We will send you a one time verification code.",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: .w300,
+                              color: AppColors.blackNormal,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      SizedBox(height: 20),
+
+                      CustomTextfield(
+                        fieldController: emailController,
+                        fieldHintText: "Email Address",
+                        fieldValidator: (email) => email?.isValidEmail(),
+                        isPasswordField: false,
+                        fieldPreIcon: Icon(Icons.email),
+                      ),
+
+                      // Spacer(),
+                    ],
                   ),
-                  Text(
-                    "We need to verify you. We will send you a one time verification code.",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: .w300,
-                      color: AppColors.blackNormal,
-                    ),
+                  makeCustomButton(
+                    btnLabel: "Next",
+                    btnColor: AppColors.dailyplusGreen,
+                    labelColor: AppColors.white,
+                    btnIcon: Icon(Icons.arrow_forward, color: AppColors.white),
+                    btnOnTap: () {
+                      // IF the user entered a valid email.
+                      if (_formKey.currentState!.validate()) {
+                        //TODO: Store user's email.
+                        HiveHelper.storeEmail(emailController.text.trim());
+
+                        // check either this email is known for us, or it is new.
+                        if (HiveHelper.isKnownEmail(
+                          emailController.text.trim(),
+                        )) {
+                          HiveHelper.addEmail2Register(
+                            emailController.text.trim(),
+                          );
+
+                          // If it is known, we will take the password.
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => RegisteredEmailScreen(),
+                            ),
+                          );
+                        } else {
+                          // If not, we gonna complete the registration process [name, password].
+                          HiveHelper.addEmail2Register(
+                            emailController.text.trim(),
+                          );
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => NewRegistrationScreen(),
+                            ),
+                          );
+                        }
+                      }
+                    },
                   ),
                 ],
               ),
-
-              SizedBox(height: 20),
-
-              CustomTextfield(
-                fieldController: emailController,
-                fieldHintText: "Email Address",
-                fieldValidator: (email) => email?.isValidEmail(),
-                isPasswordField: false,
-                fieldPreIcon: Icon(Icons.email),
-              ),
-
-              // Spacer(),
-              SizedBox(height: 40),
-              makeCustomButton(
-                btnLabel: "Next",
-                btnColor: AppColors.dailyplusGreen,
-                labelColor: AppColors.white,
-                btnIcon: Icon(Icons.arrow_forward, color: AppColors.white),
-                btnOnTap: () {
-                  // IF the user entered a valid email.
-                  if (_formKey.currentState!.validate()) {
-                    // check either this email is known for us, or it is new.
-                    if (HiveHelper.isKnownEmail(emailController.text.trim())) {
-                      HiveHelper.addEmail2Register(emailController.text.trim());
-
-                      // If it is known, we will take the password.
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => RegisteredEmailScreen(),
-                        ),
-                      );
-                      // Get.to(() => RegisteredEmailScreen());
-                    } else {
-                      // If not, we gonna complete the registration process [name, password].
-                      HiveHelper.addEmail2Register(emailController.text.trim());
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => NewRegistrationScreen(),
-                        ),
-                      );
-                      // Get.to(() => NewRegistrationScreen());
-                    }
-                  }
-                },
-              ),
-            ],
+            ),
           ),
         ),
       ),

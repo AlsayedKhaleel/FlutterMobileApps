@@ -1,4 +1,7 @@
 import 'package:egrocery_plus/core/helpers/app_colors.dart';
+import 'package:egrocery_plus/features/edit_profile/view/edit_profile.dart';
+import 'package:egrocery_plus/features/more/view/address.dart';
+import 'package:egrocery_plus/features/orders/view/orders_screen.dart';
 import 'package:flutter/material.dart';
 
 class MoreTabComponents {
@@ -43,17 +46,21 @@ class MoreTabComponents {
   ];
 
   // The target screen of each tab.
-  static List<Widget> screens = [];
+  static List<Type> tabScreens = [
+    EditProfile,
+    MyAddressses,
+    OrdersScreen,
+  ];
 
   IconData? tabIcon;
   Color? iconColor;
   String? tabLabel;
-  Widget? tabScreen; // the target to forward the user to.
+  Type? tabScreen; // the target to forward the user to.
 
   MoreTabComponents(int tabNumber) {
     tabIcon = tabsIcons[tabNumber];
     iconColor = iconsColors[tabNumber];
     tabLabel = tabsLabels[tabNumber];
-    tabScreen = screens[tabNumber];
+    tabScreen = tabScreens[tabNumber];
   }
 }

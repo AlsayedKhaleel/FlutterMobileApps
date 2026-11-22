@@ -1,16 +1,81 @@
 class OrderModel {
-  int? orderNumber;
-  String? status;
-  DateTime? date2Deliver;
-  double? price;
+  int? statusCode;
+  List<Data?>? data;
+  String? message;
 
   OrderModel.fromJson(Map<String, dynamic> json) {
-    if (json['data'] != null) {
-      orderNumber = json['data'][0]['id'];
-      price = json['data'][0]['total'];
-      status = json['data'][0]['status'];
-      date2Deliver = DateTime.utc(json['data'][0]['deliveredAt']);
-    }
+    statusCode = json['status_code'];
+    data = json['data'] != null
+        ? List<Map<String, dynamic>>.from(
+            json['data'],
+          ).map((e) => Data.fromJson(e)).toList()
+        : null;
+    message = json['message'];
+  }
+}
+
+class Data {
+  int? id;
+  int? userId;
+  double? total;
+  String? status;
+  String? createdAt;
+  String? deliveredAt;
+  List<Item>? items;
+
+  Data.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+    total = json['total'];
+    status = json['status'];
+    createdAt = json['createdAt'];
+    deliveredAt = json['deliveredAt'];
+
+    items = List<Item>.from(
+      json['items'].map((e) => Item.fromJson(e)).toList(),
+    );
+  }
+}
+
+class Item {
+  int? productId;
+  int? quantity;
+  double? price;
+  Product? product;
+
+  Item.fromJson(Map<String, dynamic> json) {
+    productId = json['productId'];
+    quantity = json['quantity'];
+    price = json['price'];
+    product = Product.fromJson(json['product']);
+  }
+}
+
+class Product {
+  int? id;
+  String? name;
+  String? description;
+  double? price;
+  int? categoryId;
+  String? image;
+  int? stock;
+  double? rating;
+  int? reviews;
+  String? brand;
+  String? createdAt;
+
+  Product.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    description = json['description'];
+    price = json['price'];
+    categoryId = json['categoryId'];
+    image = json['image'];
+    stock = json['stock'];
+    rating = json['rating'];
+    reviews = json['reviews'];
+    brand = json['brand'];
+    createdAt = json['createdAt'];
   }
 }
 
@@ -40,6 +105,7 @@ class OrderModel {
                         "createdAt": "2024-01-10T09:00:00Z"
                     }
                 },
+
                 {
                     "productId": 5,
                     "quantity": 2,
@@ -59,6 +125,7 @@ class OrderModel {
                     }
                 }
             ],
+
             "total": 1059.97,
             "status": "delivered",
             "shippingAddress": {
@@ -73,8 +140,6 @@ class OrderModel {
             "deliveredAt": "2024-01-22T16:45:00Z"
         }
     ],
-
     "message": "Order history retrieved successfully"
 }
-
 */

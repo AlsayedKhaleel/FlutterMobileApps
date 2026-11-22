@@ -1,6 +1,4 @@
-import 'package:api/post_model.dart';
 import 'package:api/product_model.dart';
-import 'package:api/user_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 

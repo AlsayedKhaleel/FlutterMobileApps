@@ -2,18 +2,28 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 class HiveHelper {
   // The box will store all that data inside.
-  static late final String userStorageBox;
-  static final String skipOnboardingBox = "skipOnboardingBox";
-  static final String _skipOnboardingKey = "skipOnboardingKey";
+  static final String storeBox = "storeBox";
+  static final String _onboardingKey = "_onboardingKey";
+  static final String _departmentKey = "_departmentKey";
 
-  static Future<bool> skipOnboarding() async {
-    if (Hive.box(skipOnboardingBox).isEmpty) {
-      await Hive.box(skipOnboardingBox).put(_skipOnboardingKey, true);
-    }
+  /// call it when we won't enter the onboarding screen again.
+  static void skipOnboardingScreen() async {
+    await Hive.box(storeBox).put(_onboardingKey, false);
+  }
 
-    // I'm checking for isNotEmpty, to make the name of the function
-    //  fits will with the return and the context.
-    // If i should skip, it will read as 'skipOnboarding == true'
-    return Hive.box(skipOnboardingBox).isNotEmpty;
+  /// check either to enter the onboarding or not.
+  static Future<bool> enterOnboarding() async {
+    return await Hive.box(storeBox).get(_onboardingKey) == null ||
+        await Hive.box(storeBox).get(_onboardingKey);
+  }
+
+  /// Store student's department.
+  static void storeDepartment(String dpt) async {
+    await Hive.box(storeBox).put(_departmentKey, dpt);
+  }
+
+  /// get student's department back.
+  static Future<String?> getDepartment() async {
+    return await Hive.box(storeBox).get(_departmentKey);
   }
 }

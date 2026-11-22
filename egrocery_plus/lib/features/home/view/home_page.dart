@@ -5,7 +5,6 @@ import 'package:egrocery_plus/core/widgets/app_bar.dart';
 import 'package:egrocery_plus/core/widgets/blural_background.dart';
 import 'package:egrocery_plus/core/widgets/custom_textfield.dart';
 import 'package:egrocery_plus/features/home/cubit/cubit/home_cubit.dart';
-import 'package:egrocery_plus/features/home/model/categories_response_model.dart';
 import 'package:egrocery_plus/features/products/cubit/cubit/products_cubit.dart';
 import 'package:egrocery_plus/features/products/view/products_screen.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,8 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeScreen extends StatelessWidget {
-  final bool isHomeScreen;
-  const HomeScreen({super.key, required this.isHomeScreen});
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +20,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.greyNormal,
       appBar: makeAppBar(
-        label: isHomeScreen ? "Grocery Plus" : "Category",
+        label: "Grocery Plus",
         leadingOnTap: () {},
         barAction: Icon(
           CupertinoIcons.bell,
@@ -33,9 +31,9 @@ class HomeScreen extends StatelessWidget {
       body: makeBluralBackground(
         child: Column(
           children: [
-            //Toggle this part if the screen is either the HomeScreen or CategoryScreen.
-            if (isHomeScreen)
-              Column(
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
                 children: [
                   Row(
                     children: [
@@ -77,6 +75,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                  SizedBox(height: 20),
                   CustomTextfield(
                     fieldPreIcon: Icon(Icons.search),
                     fieldHintText: "Search Anything",
@@ -86,6 +85,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
 
             BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
@@ -100,7 +100,7 @@ class HomeScreen extends StatelessWidget {
                   final model = state.model;
                   return SingleChildScrollView(
                     child: Padding(
-                      padding: const EdgeInsets.all(15.0),
+                      padding: const EdgeInsets.all(8.0),
                       child: Column(
                         mainAxisAlignment: .center,
                         children: [
@@ -136,29 +136,32 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                 );
                               },
-                              child: Container(
-                                margin: .all(15),
-                                decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(9),
-                                ),
-                                child: Column(
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.all(20.0),
-                                      child: Image.network(
-                                        "${model.categories?[index].image}",
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  // margin: .all(10),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    borderRadius: BorderRadius.circular(9),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(20.0),
+                                        child: Image.network(
+                                          "${model.categories?[index].image}",
+                                        ),
                                       ),
-                                    ),
 
-                                    Text(
-                                      model.categories?[index].name ?? "",
-                                      style: TextStyle(
-                                        color: AppColors.blackNormal,
-                                        fontSize: 15,
+                                      Text(
+                                        model.categories?[index].name ?? "",
+                                        style: TextStyle(
+                                          color: AppColors.blackNormal,
+                                          fontSize: 15,
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

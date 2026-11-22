@@ -11,8 +11,10 @@ import 'package:egrocery_plus/core/widgets/blural_background.dart';
 import 'package:egrocery_plus/core/widgets/custom_button.dart';
 import 'package:egrocery_plus/core/widgets/custom_textfield.dart';
 import 'package:egrocery_plus/features/auth/model/register_model.dart';
+import 'package:egrocery_plus/features/home/cubit/cubit/home_cubit.dart';
 import 'package:egrocery_plus/features/home/view/home_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart' as Routing;
 import 'package:get/get_core/src/get_main.dart';
@@ -40,111 +42,139 @@ class CreatePasswordScreen extends StatelessWidget {
       ),
       backgroundColor: AppColors.white,
       body: makeBluralBackground(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Form(
-            key: _formkey,
-            child: Column(
-              children: [
-                Text(
-                  "For the security & safety please choose a password",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: .w300,
-                    color: AppColors.blackNormal,
-                  ),
-                ),
-                SvgPicture.asset(
-                  "$ASSET_REPO/choose_password_image.svg",
-                  fit: .cover,
-                ),
+        child: SingleChildScrollView(
+          child: GestureDetector(
+            onTap: () => FocusScope.of(context).unfocus(),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                // vertical: 30,
+              ),
+              child: Form(
+                key: _formkey,
+                child: Column(
+                  spacing: 18,
+                  children: [
+                    Text(
+                      "For the security & safety please choose a password",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: .w300,
+                        color: AppColors.blackNormal,
+                      ),
+                    ),
 
-                CustomTextfield(
-                  fieldHintText: "Password",
-                  isPasswordField: true,
-                  fieldController: passwordController,
-                  fieldValidator: (password) => password?.isValidPassword(),
-                ),
-                CustomTextfield(
-                  fieldHintText: "Confirm Password",
-                  isPasswordField: true,
-                  fieldController: confirmPasswordController,
-                  fieldValidator: (password) => password?.isValidPassword(),
-                ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 40.0),
+                      child: SvgPicture.asset(
+                        "$ASSET_REPO/choose_password_image.svg",
+                        fit: .cover,
+                      ),
+                    ),
 
-                makeCustomButton(
-                  btnLabel: "Finish, Good to go",
-                  btnColor: AppColors.dailyplusGreen,
-                  labelColor: AppColors.white,
-                  btnOnTap: () async {
-                    ///TODO: The next steps are:
-                    //TODO: What if the app is not connected to the internet?
-                    /// 1. Register this user using API.
-                    /// 2. Store it as known email.
-                    /// 3. Create a Model to maintain the response.data.
-                    /// 4. Route the use to HomeScreen.
+                    CustomTextfield(
+                      fieldPreIcon: Icon(Icons.lock),
+                      fieldHintText: "Password",
+                      isPasswordField: true,
+                      fieldController: passwordController,
+                      fieldValidator: (password) => password?.isValidPassword(),
+                    ),
+                    CustomTextfield(
+                      fieldPreIcon: Icon(Icons.lock),
+                      fieldHintText: "Confirm Password",
+                      isPasswordField: true,
+                      fieldController: confirmPasswordController,
+                      fieldValidator: (password) => password?.isValidPassword(),
+                    ),
 
-                    // User entered a new valid email.
-                    if (_formkey.currentState!.validate() &&
-                        passwordController.text ==
-                            confirmPasswordController.text) {
-                      try {
-                        //Register this user on the system using 'register API'.
-                        Response response = await ApiHelper.userRegister(
-                          email: HiveHelper.userEmail,
-                          password: passwordController.text.trim(),
-                          name: userFullname,
-                        );
-                        print("===============================");
-                        print("$response");
-                        print("===============================");
+                    // Spacer(),
+                    SizedBox(height: 40),
+                    makeCustomButton(
+                      btnLabel: "Finish, Good to go",
+                      btnColor: AppColors.dailyplusGreen,
+                      labelColor: AppColors.white,
+                      btnOnTap: () async {
+                        ///TODO: The next steps are:
+                        //TODO: What if the app is not connected to the internet?
+                        /// 1. Register this user using API.
+                        /// 2. Store it as known email.
+                        /// 3. Create a Model to maintain the response.data.
+                        /// 4. Route the use to HomeScreen.
 
-                        //! If there is an internet communication and the client reached the server and got a response back.
-                        if (response.statusCode ==
-                            ApiStatusCodes.reachServerSuccess) {
-                          RegisterResponseModel registerResponseModel =
-                              RegisterResponseModel.fromJson(response.data);
-
-                          if (registerResponseModel.statusCode ==
-                              ApiStatusCodes.successfulRegistration) {
-                            // register this email localy after being registered remotely.
-                            // HiveHelper.addKnownEmail(HiveHelper.email2Register);
-                            // HiveHelper.storeToken(
-                            //   registerResponseModel.data?.token,
-                            // );
-                            Navigator.of(context).pushAndRemoveUntil(
-                              MaterialPageRoute(
-                                builder: (context) => HomeScreen(isHomeScreen: true,),
-                              ),
-                              (Route<dynamic> route) => false,
+                        // User entered a new valid email.
+                        if (_formkey.currentState!.validate() &&
+                            passwordController.text ==
+                                confirmPasswordController.text) {
+                          try {
+                            //Register this user on the system using 'register API'.
+                            Response response = await ApiHelper.userRegister(
+                              email: HiveHelper.userEmail,
+                              password: passwordController.text.trim(),
+                              name: userFullname,
                             );
-                            // Routing.Get.offAll(() => HomeScreen());
-                          } else {}
-                          print("===============================");
-                          print("$registerResponseModel");
-                          print("===============================");
-                          // Routing.Get.to(() => HomeScreen());
+                            print("===============================");
+                            print("$response");
+                            print("===============================");
+
+                            //! If there is an internet communication and the client reached the server and got a response back.
+                            if (response.statusCode ==
+                                ApiStatusCodes.reachServerSuccess) {
+                              RegisterResponseModel registerResponseModel =
+                                  RegisterResponseModel.fromJson(response.data);
+
+                              if (registerResponseModel.statusCode ==
+                                  ApiStatusCodes.successfulRegistration) {
+                                HiveHelper.storeToken(
+                                  registerResponseModel.data!.token!,
+                                );
+                                Navigator.of(context).pushAndRemoveUntil(
+                                  MaterialPageRoute(
+                                    builder: (context) => BlocProvider(
+                                      create: (context) =>
+                                          HomeCubit()..getCategories(),
+                                      child: HomeScreen(),
+                                    ),
+                                  ),
+                                  (Route<dynamic> route) => false,
+                                );
+                              } else {
+                                Get.snackbar(
+                                  'Error',
+                                  registerResponseModel.message ?? "",
+                                  backgroundColor: AppColors.dailyplusGreen,
+                                  colorText: AppColors.white,
+                                );
+                                print("===============================");
+                                print("$registerResponseModel");
+                                print(HiveHelper.userEmail);
+                                print("===============================");
+                              }
+                            } else {
+                              print("===============================");
+                              print("Network Error.");
+                              print("===============================");
+                            }
+                          } catch (e) {
+                            print(e);
+                          }
                         } else {
-                          print("===============================");
-                          print("Go To Home Screen");
-                          print("===============================");
+                          AwesomeDialog(
+                            context: context,
+                            dialogType: DialogType.error,
+                            animType: AnimType.rightSlide,
+                            title: 'Oops!',
+                            desc: 'Passwords MUST be the same.',
+                          ).show();
                         }
-                      } catch (e) {
-                        print(e);
-                      }
-                    } else {
-                      AwesomeDialog(
-                        context: context,
-                        dialogType: DialogType.error,
-                        animType: AnimType.rightSlide,
-                        title: 'Oops!',
-                        desc: 'Passwords MUST be the same.',
-                      ).show();
-                    }
-                  },
-                  btnIcon: Icon(Icons.arrow_forward, color: AppColors.white),
+                      },
+                      btnIcon: Icon(
+                        Icons.arrow_forward,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
