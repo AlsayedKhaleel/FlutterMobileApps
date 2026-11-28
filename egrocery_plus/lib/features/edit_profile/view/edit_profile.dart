@@ -1,3 +1,4 @@
+import 'package:egrocery_plus/core/const/const_values.dart';
 import 'package:egrocery_plus/core/extensions/email_validation.dart';
 import 'package:egrocery_plus/core/extensions/name_validation.dart';
 import 'package:egrocery_plus/core/extensions/password_validation.dart';
@@ -26,93 +27,105 @@ class EditProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: makeAppBar(
         label: "Edit Profile",
         barLeading: Icon(Icons.arrow_back, color: AppColors.blackNormal),
         leadingOnTap: () => Navigator.of(context).pop(),
       ),
       body: makeBluralBackground(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              spacing: 30,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 30.0),
-                  child: Stack(
-                    alignment: .bottomRight,
-                    children: [
-                      CircleAvatar(
-                        radius: 70,
-                        backgroundImage: NetworkImage(
-                          "https://t4.ftcdn.net/jpg/09/61/69/75/360_F_961697523_EFd1m8P4tdcwB0TYvlQAagqKR1xHSuwk.jpg",
+        child: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                spacing: 30,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 30.0),
+                    child: Stack(
+                      alignment: .bottomRight,
+                      children: [
+                        CircleAvatar(
+                          radius: 70,
+                          backgroundImage: NetworkImage(
+                            userModel.image ?? ConstValues.defaultUserImageUrl,
+                          ),
                         ),
-                      ),
-                      CircleAvatar(
-                        backgroundColor: AppColors.tangoNormal,
-                        child: Icon(
-                          Icons.camera_alt_outlined,
-                          color: AppColors.white,
+                        CircleAvatar(
+                          backgroundColor: AppColors.tangoNormal,
+                          child: Icon(
+                            Icons.camera_alt_outlined,
+                            color: AppColors.white,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
 
-                CustomTextfield(
-                  fieldPreIcon: Icon(
-                    Icons.supervised_user_circle_outlined,
-                    color: AppColors.blackNormal,
+                  CustomTextfield(
+                    fieldPreIcon: Icon(
+                      Icons.supervised_user_circle_outlined,
+                      color: AppColors.blackNormal,
+                    ),
+                    fieldHintText: "Full Name",
+                    isPasswordField: false,
+                    fieldController: fullNameController!,
+                    fieldValidator: (name) {
+                      return name!.isNotEmpty
+                          ? name.isValidName()
+                          : "Need name.";
+                    },
                   ),
-                  fieldHintText: "Full Name",
-                  isPasswordField: false,
-                  fieldController: fullNameController!,
-                  fieldValidator: (name) {
-                    return name!.isNotEmpty ? name.isValidName() : "Need name.";
-                  },
-                ),
-                CustomTextfield(
-                  fieldPreIcon: Icon(
-                    Icons.lock_outline_rounded,
-                    color: AppColors.blackNormal,
+                  CustomTextfield(
+                    fieldPreIcon: Icon(
+                      Icons.lock_outline_rounded,
+                      color: AppColors.blackNormal,
+                    ),
+                    fieldHintText: "Password",
+                    isPasswordField: true,
+                    fieldController: passwordController!,
+                    fieldValidator: (password) {
+                      return password!.isNotEmpty
+                          ? password.isValidPassword()
+                          : "Need Password.";
+                    },
                   ),
-                  fieldHintText: "Password",
-                  isPasswordField: true,
-                  fieldController: passwordController!,
-                  fieldValidator: (password) {
-                    return password!.isNotEmpty
-                        ? password.isValidPassword()
-                        : "Need Password.";
-                  },
-                ),
-                CustomTextfield(
-                  fieldPreIcon: Icon(Icons.email, color: AppColors.blackNormal),
-                  fieldHintText: "Email",
-                  isPasswordField: false,
-                  fieldController: emailController!,
-                  fieldValidator: (email) {
-                    return email!.isNotEmpty
-                        ? email.isValidEmail()
-                        : "Need Email.";
-                  },
-                ),
+                  CustomTextfield(
+                    fieldPreIcon: Icon(
+                      Icons.email,
+                      color: AppColors.blackNormal,
+                    ),
+                    fieldHintText: "Email",
+                    isPasswordField: false,
+                    fieldController: emailController!,
+                    fieldValidator: (email) {
+                      return email!.isNotEmpty
+                          ? email.isValidEmail()
+                          : "Need Email.";
+                    },
+                  ),
 
-                Spacer(),
-                makeCustomButton(
-                  btnLabel: "Save",
-                  btnColor: AppColors.dailyplusGreen,
-                  labelColor: AppColors.white,
-                  btnIcon: Icon(Icons.save_outlined, color: AppColors.white),
-                  btnOnTap: () {
-                    if (_formKey.currentState!.validate()) {
-                      HiveHelper.storeFullname(fullNameController!.text.trim());
-                      Navigator.of(context).pop();
-                    }
-                  },
-                ),
-              ],
+                  Spacer(),
+                  makeCustomButton(
+                    btnLabel: "Save",
+                    btnColor: AppColors.dailyplusGreen,
+                    labelColor: AppColors.white,
+                    btnIcon: Icon(Icons.save_outlined, color: AppColors.white),
+                    btnOnTap: () {
+                      if (_formKey.currentState!.validate()) {
+                        HiveHelper.storeFullname(
+                          fullNameController!.text.trim(),
+                        );
+                        
+                        Navigator.of(context).pop();
+                      }
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

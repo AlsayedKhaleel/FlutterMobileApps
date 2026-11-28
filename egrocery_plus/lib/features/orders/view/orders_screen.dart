@@ -1,39 +1,14 @@
-import 'package:dio/dio.dart';
-import 'package:egrocery_plus/core/helpers/api_helper.dart';
+import 'package:egrocery_plus/core/const/const_values.dart';
 import 'package:egrocery_plus/core/helpers/app_colors.dart';
-import 'package:egrocery_plus/core/helpers/constants.dart';
+import 'package:egrocery_plus/core/widgets/blural_background.dart';
+import 'package:egrocery_plus/features/orders/cubit/orders_cubit.dart';
 import 'package:egrocery_plus/features/orders/model/order_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class OrdersScreen extends StatefulWidget {
+class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
-
-  @override
-  State<OrdersScreen> createState() => _MyCustomTabState();
-}
-
-class _MyCustomTabState extends State<OrdersScreen> {
-  _MyCustomTabState();
-  Response? orders;
-  OrderModel? orderModel;
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    fetchOrders();
-  }
-
-  void fetchOrders() async {
-    orders = await ApiHelper.fetchOrdersByUser();
-    orderModel = OrderModel.fromJson(orders?.data);
-    if (mounted) {
-      isLoading = false;
-      setState(() {});
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +16,14 @@ class _MyCustomTabState extends State<OrdersScreen> {
       initialIndex: 0,
       length: 2,
       child: Scaffold(
+        backgroundColor: AppColors.white,
         appBar: AppBar(
+          flexibleSpace: Image(
+            image: AssetImage(
+              '${ConstValues.assetsRepo}/appbar_background.png',
+            ),
+            fit: BoxFit.cover,
+          ),
           leading: GestureDetector(
             onTap: () => Navigator.of(context).pop(),
             child: Icon(Icons.arrow_back, color: AppColors.blackNormal),
@@ -82,41 +64,80 @@ class _MyCustomTabState extends State<OrdersScreen> {
             ],
           ),
         ),
-        body: isLoading
-            ? Center(child: CircularProgressIndicator())
-            : TabBarView(
-                children: <Widget>[
-                  getOngoingOrders(orderModel!.data, "processing"),
-                  getOngoingOrders(orderModel!.data, "history"),
-                  // getOrderHistory(orderModel!),
-                ],
-              ),
+        body: makeBluralBackground(
+          child: BlocBuilder<OrdersCubit, OrdersState>(
+            builder: (context, state) {
+              // Loading those orders.
+              if (state is OrdersLoadingState) {
+                return Center(child: CircularProgressIndicator());
+              }
+
+              // we got them, hopefully!
+              if (state is OrdersLoadedState) {
+                return TabBarView(
+                  children: <Widget>[
+                    displayOrders(state.orders, "processing"),
+                    displayOrders(state.orders, "delivered"),
+                    // getOrderHistory(orderModel!),
+                  ],
+                );
+              }
+
+              if (state is OrdersEmptyState) {
+                return TabBarView(
+                  children: <Widget>[
+                    displayOrders(<Data>[], "processing"),
+                    displayOrders(<Data>[], "delivered"),
+                    // getOrderHistory(orderModel!),
+                  ],
+                );
+              }
+
+              // otherwise, it's an error.
+              return state is OrdersErrorState
+                  ? Center(child: Text(state.errorMessage))
+                  : Text("");
+            },
+          ),
+        ),
       ),
     );
   }
 
   ///Get ONLY orders in the way.
-  Widget getOngoingOrders(List<Data?>? order, String status) {
-    if (order == null) return Container();
-
-    List<Data> userOrders = [];
-
-    if (status == "processing") {
-      userOrders = List<Data>.from(
-        order.where((e) => e!.status == "processing").toList(),
+  Widget displayOrders(List<Data?>? order, String status) {
+    if (order == null || order.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(35),
+        child: Column(
+          children: [
+            SvgPicture.asset("${ConstValues.assetsRepo}/no-ongoing-orders.svg"),
+            Text(
+              "There is no $status orders right now. You can order from home",
+              textAlign: .center,
+              style: TextStyle(
+                color: AppColors.blackNormal,
+                fontSize: 20,
+                fontWeight: .bold,
+              ),
+            ),
+          ],
+        ),
       );
-    } else {
-      userOrders = List<Data>.from(order);
     }
+
+    List<Data> userOrders = List<Data>.from(
+      order.where((e) => e!.status == status).toList(),
+    );
 
     if (userOrders.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(35),
         child: Column(
           children: [
-            SvgPicture.asset("$ASSET_REPO/no-ongoing-orders.svg"),
+            SvgPicture.asset("${ConstValues.assetsRepo}/no-ongoing-orders.svg"),
             Text(
-              "There is no $status order right now. You can order from home",
+              "There is no $status orders right now. You can order from home",
               textAlign: .center,
               style: TextStyle(
                 color: AppColors.blackNormal,
@@ -129,7 +150,7 @@ class _MyCustomTabState extends State<OrdersScreen> {
       );
     } else {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
         child: ListView.separated(
           itemBuilder: (context, index) {
             return Padding(
@@ -161,11 +182,10 @@ class _MyCustomTabState extends State<OrdersScreen> {
                         ),
                       ),
                       Text(
-                        "${orderModel!.data![index]!.status}",
+                        // "${orderModel!.data![index].status}",
+                        status,
                         style: TextStyle(
-                          color: getOrderStatusColor(
-                            orderModel!.data![index]!.status ?? "",
-                          ),
+                          color: getOrderStatusColor(status),
                           fontSize: 16,
                         ),
                       ),

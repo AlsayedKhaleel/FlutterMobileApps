@@ -7,15 +7,11 @@ class CategoriesResponseModel {
   CategoriesResponseModel.fromJson(Map<String, dynamic> json) {
     statusCode = json['status_code'];
     message = json['message'];
-
-    //TODO: don't foget null check.
-    categories = List<Map<String, dynamic>>.from(
-      json['data'],
-    ).map((e) => CategoryModel.fromJson(e)).toList();
-
-    // categories?.forEach(
-    //   (e) => print("************************> ${e.description}"),
-    // );
+    categories = json['data'] != null
+        ? List<Map<String, dynamic>>.from(
+            json['data'],
+          ).map((e) => CategoryModel.fromJson(e)).toList()
+        : null;
   }
 }
 

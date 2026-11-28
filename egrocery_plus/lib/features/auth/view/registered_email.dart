@@ -1,22 +1,19 @@
 import 'package:dio/dio.dart' as DIO;
+import 'package:egrocery_plus/core/const/const_values.dart';
 import 'package:egrocery_plus/core/enums/api_status_codes.dart';
 import 'package:egrocery_plus/core/extensions/password_validation.dart';
 import 'package:egrocery_plus/core/helpers/api_helper.dart';
 import 'package:egrocery_plus/core/helpers/app_colors.dart';
-import 'package:egrocery_plus/core/helpers/constants.dart';
 import 'package:egrocery_plus/core/helpers/hive_helper.dart';
 import 'package:egrocery_plus/core/widgets/blural_background.dart';
 import 'package:egrocery_plus/core/widgets/custom_button.dart';
 import 'package:egrocery_plus/core/widgets/custom_textfield.dart';
 import 'package:egrocery_plus/features/auth/model/register_model.dart';
-import 'package:egrocery_plus/features/home/cubit/cubit/home_cubit.dart';
-import 'package:egrocery_plus/features/home/view/home_page.dart';
-import 'package:egrocery_plus/features/more/view/more_screen.dart';
-import 'package:egrocery_plus/features/orders/view/orders_screen.dart';
+import 'package:egrocery_plus/features/main_shell_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart' as Routing;
+import 'package:get/get.dart';
 
 class RegisteredEmailScreen extends StatelessWidget {
   TextEditingController passwordController = TextEditingController();
@@ -27,7 +24,7 @@ class RegisteredEmailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       backgroundColor: AppColors.white,
       body: makeBluralBackground(
         child: GestureDetector(
@@ -47,11 +44,12 @@ class RegisteredEmailScreen extends StatelessWidget {
                     crossAxisAlignment: .center,
                     children: [
                       SvgPicture.asset(
-                        "$ASSET_REPO/splash_en_password.svg",
+                        "${ConstValues.assetsRepo}/splash_en_password.svg",
                         fit: .cover,
                       ),
-
+                      SizedBox(height: 50),
                       Column(
+                        spacing: 10,
                         crossAxisAlignment: .start,
                         children: [
                           Text(
@@ -63,7 +61,7 @@ class RegisteredEmailScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            "It looks like you already have an account in this email. Please enter the password to proceed",
+                            "It looks like you already have an account in this email. Please enter the password to proceed.",
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: .w300,
@@ -83,7 +81,6 @@ class RegisteredEmailScreen extends StatelessWidget {
                         fieldPreIcon: Icon(Icons.lock),
                       ),
                       SizedBox(height: 35),
-
                       Row(
                         mainAxisAlignment: .start,
                         children: [
@@ -96,8 +93,6 @@ class RegisteredEmailScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-
-                      // SizedBox(height: 50),
                     ],
                   ),
 
@@ -107,76 +102,68 @@ class RegisteredEmailScreen extends StatelessWidget {
                     labelColor: AppColors.white,
                     btnIcon: Icon(Icons.arrow_forward, color: AppColors.white),
                     btnOnTap: () async {
+                      String userEmail = await HiveHelper.getEmail();
+                      String userPassword = passwordController.text.trim();
+
                       if (_formKey.currentState!.validate()) {
-                        // Now we have the email & password, check them using the API.
-                        DIO.Response response = await ApiHelper.userLogin(
-                          email: HiveHelper.userEmail,
-                          password: passwordController.text.trim(),
-                        );
-
-                        print("===========================================");
-                        print(response);
-                        print(HiveHelper.userEmail);
-                        print(passwordController.text);
-                        print("===========================================");
-                        
-                        //! This is wrong, but this app for educational purposes.
-                        HiveHelper.storePassword(passwordController.text.trim());
-
-                        // return ;
-                        //TODO: You can access the user's data from here.
-                        RegisterResponseModel userReturnResponse =
-                            RegisterResponseModel.fromJson(response.data);
-
-                        // This status_code and userReturnResponse are not the same,
-                        //  The former is the communication status with the server.
-                        //  The latter is the API operation status after the server responded.
-                        if (response.statusCode !=
-                            ApiStatusCodes.reachServerSuccess) {
-                          Routing.Get.snackbar(
-                            "Error",
-                            "Can't reach the data.",
-                            backgroundColor: AppColors.persimmonNormal,
-                          );
-                          // This user has an account on the app.
-                        } else if (userReturnResponse.statusCode ==
-                            ApiStatusCodes.successfulLogin) {
-                          HiveHelper.storePassword(passwordController.text);
-
-                          //Store user's token and his ID to latter use.
-                          HiveHelper.storeToken(
-                            userReturnResponse.data!.token!,
-                          );
-                          HiveHelper.storeUID(
-                            userReturnResponse.data!.user!.id!,
+                        try {
+                          // Now we have the email & password, check them using the API.
+                          DIO.Response response = await ApiHelper.userLogin(
+                            email: userEmail,
+                            password: userPassword,
                           );
 
-                          Navigator.of(context).pushAndRemoveUntil(
-                            MaterialPageRoute(
-                              builder: (context) => MoreScreen(),
-                            ),
-                            (Route route) => false,
-                          );
+                          //Load the response into an object.
+                          RegisterResponseModel userReturnResponse =
+                              RegisterResponseModel.fromJson(response.data);
 
-                          //TODO: This is the true route.
+                          // This status_code and userReturnResponse are not the same,
+                          //  The former is the communication status with the server.
+                          //  The latter is the API operation status after the server responded.
+                          if (response.statusCode !=
+                              ApiStatusCodes.reachServerSuccess) {
+                            Routing.Get.snackbar(
+                              "Error",
+                              "Can't reach the data.",
+                              backgroundColor: AppColors.persimmonNormal,
+                            );
+                            // This user has an account on the app.
+                          } else if (userReturnResponse.statusCode ==
+                              ApiStatusCodes.successfulLogin) {
+                            //! This is wrong, but this app for educational purposes.
+                            HiveHelper.storePassword(userPassword);
 
-                          // Navigator.of(context).pushAndRemoveUntil(
-                          //   MaterialPageRoute(
-                          //     builder: (BuildContext context) => BlocProvider(
-                          //       create: (context) => HomeCubit()..getCategories(),
-                          //       child: HomeScreen(),
-                          //     ),
-                          //   ),
-                          //   (Route<dynamic> route) => false,
-                          // );
+                            //Store user's token and his ID to latter use.
+                            HiveHelper.storeToken(
+                              userReturnResponse.data!.token!,
+                            );
+                            // store user's id.
+                            HiveHelper.storeUID(
+                              userReturnResponse.data!.user!.id!,
+                            );
 
-                          //TODO: We have to store the user's token, haven't we?
-                          //! HiveHelper.storeToken(userReturnResponse.data?.token);
-                        } else {
-                          Routing.Get.snackbar(
-                            "Failed",
-                            userReturnResponse.message ?? "",
-                            backgroundColor: AppColors.persimmonNormal,
+                            Navigator.of(context).pushAndRemoveUntil(
+                              MaterialPageRoute(
+                                builder: (BuildContext context) =>
+                                    MainShellScreen(),
+                              ),
+
+                              (Route<dynamic> route) => false,
+                            );
+                          } else {
+                            Routing.Get.snackbar(
+                              "Failed",
+                              userReturnResponse.message ?? "",
+                              colorText: AppColors.white,
+                              backgroundColor: AppColors.dailyplusGreen,
+                            );
+                          }
+                        } catch (e) {
+                          Get.snackbar(
+                            "Oops!",
+                            "Need an Internet connection to work.",
+                            backgroundColor: AppColors.dailyplusGreen,
+                            colorText: AppColors.white,
                           );
                         }
                       }

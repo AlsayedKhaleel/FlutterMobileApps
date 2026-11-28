@@ -4,6 +4,7 @@ class AppColors {
   static const Color white = Colors.white;
   static const Color dailyplusGreen = Color(0xFF5EC401);
   static const Color dailyplusWhiteGreen = Color(0xFF87DD39); // F3F4F4
+  static const Color oceanGreen = Color(0xFFEBFFEE);
   static const Color blackNormal = Color(0xFF37474F); // 37474F
 
   static const Color greyNormal = Color(0xFFF0F1F2);

@@ -1,6 +1,6 @@
 class OrderModel {
   int? statusCode;
-  List<Data?>? data;
+  List<Data>? data;
   String? message;
 
   OrderModel.fromJson(Map<String, dynamic> json) {

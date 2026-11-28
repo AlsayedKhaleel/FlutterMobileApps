@@ -9,12 +9,13 @@ Widget makeCustomButton({
   bool isPreIcon = false,
   double? btnFontSize,
   Widget? btnIcon,
+  double? btnHeight = 52,
 }) {
   return GestureDetector(
     onTap: btnOnTap,
     child: Container(
       width: double.infinity,
-      height: 52,
+      height: btnHeight,
       decoration: BoxDecoration(
         color: btnColor,
         borderRadius: BorderRadius.circular(8),

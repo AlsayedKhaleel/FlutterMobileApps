@@ -1,5 +1,5 @@
+import 'package:egrocery_plus/core/const/const_values.dart';
 import 'package:egrocery_plus/core/helpers/app_colors.dart';
-import 'package:egrocery_plus/core/helpers/constants.dart';
 import 'package:flutter/material.dart';
 
 AppBar makeAppBar({
@@ -13,7 +13,7 @@ AppBar makeAppBar({
     automaticallyImplyActions: false,
     automaticallyImplyLeading: false,
     flexibleSpace: Image(
-      image: AssetImage('$ASSET_REPO/splash_rect1.png'),
+      image: AssetImage('${ConstValues.assetsRepo}/appbar_background.png'),
       fit: BoxFit.cover,
     ),
     leading: barLeading != null

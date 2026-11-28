@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:egrocery_plus/core/helpers/constants.dart';
+import 'package:egrocery_plus/core/const/const_values.dart';
 import 'package:egrocery_plus/core/widgets/blural_background.dart';
 import 'package:egrocery_plus/features/auth/view/enter_email.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +40,7 @@ class _MyWidgetState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: .center,
           children: [
-            SvgPicture.asset("$ASSET_REPO/splash_image.svg"),
+            SvgPicture.asset("${ConstValues.assetsRepo}/splash_image.svg"),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 22.0),
               child: Text(
