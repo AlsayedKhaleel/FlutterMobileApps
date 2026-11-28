@@ -1,17 +1,15 @@
-# egrocery_plus
+# E-Commerce Mobile Application
 
-A new Flutter project.
+**Technologies:** Flutter, Dart, Bloc/Cubit, GetX, Dio, Hive, REST APIs, File Picker, Postman.
 
-## Getting Started
+Developed an e-commerce mobile application with the following features:
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- User authentication
+- Shopping cart management
+- User profile management
+- Order management
+- Integration with real RESTful APIs
+- Image uploading from the device using File Picker
+- State management using Bloc/Cubit
+- Local data storage using Hive
+- API testing and debugging using Postman

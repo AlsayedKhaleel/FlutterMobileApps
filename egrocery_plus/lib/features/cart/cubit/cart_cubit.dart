@@ -55,10 +55,6 @@ class CartCubit extends Cubit<CartState> {
 
   ///Changes the quantity of a product (increase).
   void tallyPlus(int productIndx, int itemId) async {
-    print("===============================");
-    print(productIndx);
-    print(itemId);
-    print("===============================");
     emit(CartQuantityChangeState());
 
     if (productsQuantities?[productIndx] != null) {
@@ -69,10 +65,6 @@ class CartCubit extends Cubit<CartState> {
         itemId: itemId,
         quantity: productsQuantities![productIndx],
       );
-
-      print("===============================");
-      print(response.data);
-      print("===============================");
     }
   }
 

@@ -458,8 +458,8 @@ class _MyBagScreenState extends State<MyBagScreen> {
                           Icons.arrow_forward,
                           color: AppColors.white,
                         ),
-                        btnOnTap: () {
-                          ApiHelper.placeOrder(
+                        btnOnTap: () async {
+                         await ApiHelper.placeOrder(
                             address: {
                               "street": "123 Main St",
                               "city": "New York",
