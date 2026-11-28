@@ -1,17 +1,80 @@
-# bmi_calculator
+# BMI Calculator
 
-A new Flutter project.
+BMI Calculator is a two-screen Flutter application that calculates Body Mass Index from the user's height and weight. It provides an interactive interface for entering personal measurements and presents the calculated BMI, category, and health guidance on a separate result screen.
+
+Bloc/Cubit manages the user selections and UI updates, including gender, height, weight, and age. The project demonstrates state management, responsive UI construction, navigation, and reusable Flutter widgets.
+
+## Features
+
+- Select gender
+- Adjust height using a slider
+- Adjust weight and age using controls
+- Calculate BMI from height and weight
+- Display the BMI value on the result screen
+- Show one of four BMI categories: Underweight, Normal, Overweight, or Obesity
+- Provide category-specific health guidance
+- Lock the app to portrait orientation
+
+## Technologies
+
+- **Flutter** and **Dart**
+- **Bloc/Cubit** for state management
+
+## Application Structure
+
+```text
+lib/
+|-- core/
+|   |-- helpers/
+|   `-- widgets/
+`-- features/
+    |-- home/
+    |   |-- cubit/
+    |   `-- view/
+    `-- result/
+        |-- model/
+        `-- view/
+```
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Prerequisites
 
-A few resources to get you started if this is your first Flutter project:
+- Flutter SDK
+- Dart SDK
+- An Android, iOS, web, or desktop device/emulator
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Installation
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd bmi_calculator
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+3. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+## BMI Calculation
+
+The BMI model calculates the result using height in centimeters and weight in kilograms:
+
+```text
+BMI = weight / (height in meters * height in meters)
+```
+
+The result is classified into Underweight, Normal, Overweight, or Obesity and accompanied by a matching status color and health advice.
+
+## State Management
+
+`HomeScreenCubit` manages the user's gender, height, weight, and age selections. State changes are emitted as the user adjusts the values, and the application rebuilds the relevant UI components through Bloc.
