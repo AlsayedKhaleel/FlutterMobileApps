@@ -30,7 +30,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               // Image, heading, and the label description.
               SvgPicture.asset(
-                "$ASSET_REPO/onboarding_$componentIndx.svg",
+                "$Constants.assets/onboarding_$componentIndx.svg",
                 fit: .cover,
               ),
               SizedBox(height: 80),
@@ -55,7 +55,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   SvgPicture.asset(
-                    "$ASSET_REPO/progress_$componentIndx.svg",
+                    "$Constants.assets/progress_$componentIndx.svg",
                     fit: .cover,
                   ),
                 ],

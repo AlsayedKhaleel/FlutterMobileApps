@@ -134,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: Column(
                                     mainAxisAlignment: .center,
                                     children: [
-                                      Image.asset("$ASSET_REPO/dept.jpg"),
+                                      Image.asset("$Constants.assets/dept.jpg"),
                                       Text(departments[index]['name']),
                                     ],
                                   ),

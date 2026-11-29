@@ -1,1 +1,3 @@
-final ASSET_REPO = "assets";
+class Constants {
+  static final assets = "assets";
+}

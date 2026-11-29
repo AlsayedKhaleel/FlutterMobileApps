@@ -164,7 +164,7 @@ class _SectionSubjectsScreenState extends State<LecturesScreen> {
                                   child: Column(
                                     mainAxisAlignment: .center,
                                     children: [
-                                      Image.asset("$ASSET_REPO/dept.jpg"),
+                                      Image.asset("$Constants.assets/dept.jpg"),
                                       Text(lectures[index]['name']),
                                     ],
                                   ),

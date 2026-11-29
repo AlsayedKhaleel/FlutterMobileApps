@@ -44,7 +44,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               mainAxisAlignment: .center,
               spacing: 40,
               children: [
-                SvgPicture.asset("$ASSET_REPO/reset_password.svg"),
+                SvgPicture.asset("$Constants.assets/reset_password.svg"),
 
                 Column(
                   spacing: 15,

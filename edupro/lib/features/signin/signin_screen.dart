@@ -46,7 +46,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 mainAxisAlignment: .center,
                 spacing: 30,
                 children: [
-                  SvgPicture.asset("$ASSET_REPO/insert_mail_password.svg"),
+                  SvgPicture.asset("$Constants.assets/insert_mail_password.svg"),
 
                   _makeField(
                     focus: true,

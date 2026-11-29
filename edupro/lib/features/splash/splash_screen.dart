@@ -32,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
-          child: Image.asset("$ASSET_REPO/splash_image.png", fit: .fill),
+          child: Image.asset("$Constants.assets/splash_image.png", fit: .fill),
         ),
       ),
     );

@@ -8,6 +8,7 @@ class HiveHelper {
 
   /// call it when we won't enter the onboarding screen again.
   static void skipOnboardingScreen() async {
+
     await Hive.box(storeBox).put(_onboardingKey, false);
   }
 
