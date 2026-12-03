@@ -4,6 +4,38 @@ BMI Calculator is a two-screen Flutter application that calculates Body Mass Ind
 
 Bloc/Cubit manages the user selections and UI updates, including gender, height, weight, and age. The project demonstrates state management, responsive UI construction, navigation, and reusable Flutter widgets.
 
+## Screenshots
+
+### Calculator Screen
+
+<div align="center">
+  <img src="./Screenshot_20261120_220609_com.example.bmi_calculator.jpg" alt="BMI calculator input screen" width="300">
+</div>
+
+### Normal Result
+
+<div align="center">
+  <img src="./Screenshot_20261120_220619_com.example.bmi_calculator.jpg" alt="Normal BMI result screen" width="300">
+</div>
+
+### Calculator Screen with Updated Measurements
+
+<div align="center">
+  <img src="./Screenshot_20261120_220631_com.example.bmi_calculator.jpg" alt="BMI calculator with updated measurements" width="300">
+</div>
+
+### Underweight Result
+
+<div align="center">
+  <img src="./Screenshot_20261128_135911_com.example.bmi_calculator.jpg" alt="Underweight BMI result screen" width="300">
+</div>
+
+### Obesity Result
+
+<div align="center">
+  <img src="./Screenshot_20261128_135920_com.example.bmi_calculator.jpg" alt="Obesity BMI result screen" width="300">
+</div>
+
 ## Features
 
 - Select gender
