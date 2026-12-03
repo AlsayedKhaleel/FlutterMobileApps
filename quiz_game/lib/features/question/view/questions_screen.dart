@@ -96,6 +96,7 @@ class QuestionsScreen extends StatelessWidget {
                 ListView.separated(
                   separatorBuilder: (context, index) => SizedBox(height: 10),
                   shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => InkWell(
                     onTap: () {
                       cubit.selectedAnswerIndx = index;

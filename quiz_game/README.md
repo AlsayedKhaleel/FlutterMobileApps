@@ -12,13 +12,43 @@ QuizMaster is a three-screen offline trivia quiz application built with Flutter.
 - Play again and return to home actions
 - Offline data and local score storage with Hive
 - Responsive, user-friendly interface
-- Application state management with Bloc/Cubit
+- MVVM architecture with Bloc/Cubit
 
-## How It Works
+## Screenshots
 
-The app starts on the home screen, where the user can begin a new quiz. During the quiz, a `QuestionCubit` manages the current question, selected answer, score, skipped questions, and completion state. After the final question, the app shows the results screen with the user's score and ranking information.
+Scroll through the screens below to see the app in action.
 
-The quiz does not require internet access. Quiz questions are available locally, and Hive is used to store and retrieve quiz scores and ranking data.
+### Home
+
+<img src="./Screenshot_20261120_220647_com.example.quiz_game.jpg" width="300" alt="QuizMaster home screen">
+
+### Quiz
+
+<img src="./Screenshot_20261120_220717_com.example.quiz_game.jpg" width="300" alt="Quiz question with an answer selected">
+
+<img src="./Screenshot_20261120_220721_com.example.quiz_game.jpg" width="300" alt="Quiz question in progress">
+
+<img src="./Screenshot_20261120_220729_com.example.quiz_game.jpg" width="300" alt="Prompt to answer or skip a question">
+
+<img src="./Screenshot_20261120_220749_com.example.quiz_game.jpg" width="300" alt="Quiz question with progress shown">
+
+<img src="./Screenshot_20261120_220818_com.example.quiz_game.jpg" width="300" alt="Another quiz question in progress">
+
+### Results
+
+<img src="./Screenshot_20261120_220942_com.example.quiz_game.jpg" width="300" alt="Quiz results, score, accuracy, and rank">
+
+## Architecture: MVVM
+
+The app follows the Model-View-ViewModel (MVVM) pattern, using Bloc/Cubit for the ViewModel:
+
+- **Model:** `QeustionModel` represents a quiz question, its answer options, and the correct answer.
+- **ViewModel:** `QuestionCubit` holds quiz state and handles quiz actions such as selecting, answering, and skipping questions.
+- **View:** Flutter screens display the UI and use `BlocBuilder` to react to state changes.
+
+The app starts on the home screen, where the user can begin a new quiz. During play, the ViewModel manages the current question, selected answer, score, and quiz completion. After the final question, the results screen displays the score and ranking information.
+
+The quiz does not require internet access. Questions are available locally, and Hive is used to store and retrieve quiz scores and ranking data.
 
 ## Built With
 
@@ -38,9 +68,12 @@ lib/
 │   ├── helpers/         # Colors, Hive, responsive, and text helpers
 │   └── widgets/         # Shared app bar and button widgets
 ├── features/
-│   ├── home/            # Home screen
-│   ├── question/        # Quiz screen, model, Cubit, and state
-│   └── result/          # Results screen
+│   ├── home/            # Home screen (View)
+│   ├── question/
+│   │   ├── model/       # Quiz question model
+│   │   ├── cubit/       # Quiz ViewModel and state
+│   │   └── view/        # Quiz screen
+│   └── result/          # Results screen (View)
 └── main.dart            # Application entry point
 ```
 
