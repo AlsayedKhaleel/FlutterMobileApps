@@ -2,7 +2,7 @@
 
 BMI Calculator is a two-screen Flutter application that calculates Body Mass Index from the user's height and weight. It provides an interactive interface for entering personal measurements and presents the calculated BMI, category, and health guidance on a separate result screen.
 
-Bloc/Cubit manages the user selections and UI updates, including gender, height, weight, and age. The project demonstrates state management, responsive UI construction, navigation, and reusable Flutter widgets.
+The app follows the MVVM design pattern: its screens form the view layer, `HomeScreenCubit` serves as the view model for calculator state and interactions, and `UserBmiModel` handles BMI data and classification. Flutter Bloc/Cubit provides the state-management mechanism used by this architecture. The project also demonstrates responsive UI construction, navigation, and reusable Flutter widgets.
 
 ## Screenshots
 
@@ -50,7 +50,8 @@ Bloc/Cubit manages the user selections and UI updates, including gender, height,
 ## Technologies
 
 - **Flutter** and **Dart**
-- **Bloc/Cubit** for state management
+- **MVVM** for application architecture
+- **Bloc/Cubit** for view-model state management
 
 ## Application Structure
 
@@ -67,6 +68,8 @@ lib/
         |-- model/
         `-- view/
 ```
+
+The `view` directories contain the UI screens, `HomeScreenCubit` manages home-screen state and interactions, and `UserBmiModel` calculates and classifies BMI results.
 
 ## Getting Started
 
@@ -107,6 +110,6 @@ BMI = weight / (height in meters * height in meters)
 
 The result is classified into Underweight, Normal, Overweight, or Obesity and accompanied by a matching status color and health advice.
 
-## State Management
+## Architecture and State Management
 
-`HomeScreenCubit` manages the user's gender, height, weight, and age selections. State changes are emitted as the user adjusts the values, and the application rebuilds the relevant UI components through Bloc.
+The app uses MVVM to separate UI, state/interaction handling, and BMI data logic. `HomeScreenCubit` acts as the view model, managing the user's gender, height, weight, and age selections. It emits state changes through Bloc so the view can rebuild the relevant UI components. `UserBmiModel` calculates BMI and provides its category, color, and guidance for the result view.
